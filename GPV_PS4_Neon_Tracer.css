@@ -1,0 +1,79 @@
+/* GPV PS4 neon tracer — editcss overlay (not a complete replacement skin).
+   Change the two --neon values to customize the colors.
+   The original GPV stick position, sizing, and input handling stay intact.
+   CSS draws a moving neon cursor; a movement-history trail requires JavaScript. */
+
+.controller.ds4 .stick.left  { --neon: #b66bff; }
+.controller.ds4 .stick.right { --neon: #b66bff; }
+
+/* Remove only the original thumbstick artwork, not the moving element. */
+.controller.ds4 .stick,
+.controller.ds4 .stick.pressed {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+  z-index: 1;
+}
+
+/* Soft neon halo travels with the stick. */
+.controller.ds4 .stick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--neon) 0%, transparent 70%);
+  opacity: .52;
+  pointer-events: none;
+}
+
+/* Crisp, luminous tracking point. */
+.controller.ds4 .stick::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--neon),
+              0 0 7px 2px var(--neon),
+              0 0 17px 4px var(--neon);
+  pointer-events: none;
+}
+
+/* L3/R3 activation: brighter outlined tracking point. */
+.controller.ds4 .stick.pressed::after {
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 0 2px #fff,
+              0 0 0 5px var(--neon),
+              0 0 15px 6px var(--neon);
+}
+
+/* Two stationary rings around the neutral stick positions. The stock PS4
+   stick boxes are 94px square and the right box starts at parent width - 105px. */
+.controller.ds4 .sticks::before,
+.controller.ds4 .sticks::after {
+  content: "";
+  position: absolute;
+  top: 47px;
+  width: 84px;
+  height: 84px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, .28);
+  background: radial-gradient(circle, rgba(0, 0, 0, .15), transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+.controller.ds4 .sticks::before { left: 47px; }
+.controller.ds4 .sticks::after  { left: calc(100% - 58px); }
